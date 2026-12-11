@@ -63,3 +63,60 @@ backToTop.addEventListener("click", () => {
       : "smooth",
   });
 });
+
+const heroPortrait = document.querySelector(".hero-portrait");
+
+if (heroPortrait instanceof HTMLElement) {
+  let dragStart = 0;
+  let dragDistance = 0;
+  let dragging = false;
+
+  const resetPortrait = () => {
+    heroPortrait.style.setProperty("--portrait-x", "0px");
+    heroPortrait.style.setProperty("--portrait-rx", "0deg");
+    heroPortrait.style.setProperty("--portrait-ry", "0deg");
+  };
+
+  const wobblePortrait = () => {
+    heroPortrait.classList.remove("is-wiggling");
+    void heroPortrait.offsetWidth;
+    heroPortrait.classList.add("is-wiggling");
+  };
+
+  heroPortrait.addEventListener("pointermove", (event) => {
+    if (dragging) {
+      dragDistance = Math.max(-8, Math.min(8, event.clientX - dragStart));
+      heroPortrait.style.setProperty("--portrait-x", `${dragDistance}px`);
+      return;
+    }
+
+    const rect = heroPortrait.getBoundingClientRect();
+    const offsetX = (event.clientX - rect.left) / rect.width - 0.5;
+    const offsetY = (event.clientY - rect.top) / rect.height - 0.5;
+
+    heroPortrait.style.setProperty("--portrait-rx", `${-offsetY * 2.5}deg`);
+    heroPortrait.style.setProperty("--portrait-ry", `${offsetX * 3.5}deg`);
+  });
+
+  heroPortrait.addEventListener("pointerleave", () => {
+    if (!dragging) resetPortrait();
+  });
+
+  heroPortrait.addEventListener("pointerdown", (event) => {
+    dragging = true;
+    dragStart = event.clientX - dragDistance;
+    heroPortrait.setPointerCapture(event.pointerId);
+  });
+
+  heroPortrait.addEventListener("pointerup", (event) => {
+    dragging = false;
+    if (heroPortrait.hasPointerCapture(event.pointerId)) {
+      heroPortrait.releasePointerCapture(event.pointerId);
+    }
+  });
+
+  heroPortrait.addEventListener("click", wobblePortrait);
+  heroPortrait.addEventListener("animationend", () => {
+    heroPortrait.classList.remove("is-wiggling");
+  });
+}

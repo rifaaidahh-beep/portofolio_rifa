@@ -223,7 +223,6 @@ a {
   mask-image: linear-gradient(to bottom, transparent, black 24%, black 76%, transparent);
 }
 
-.hero-code,
 .hero-sparkle,
 .hero-botanical,
 .hero-flower {
@@ -232,15 +231,6 @@ a {
   color: var(--rose-dark);
   opacity: 0.3;
   pointer-events: none;
-}
-
-.hero-code {
-  top: 34%;
-  left: 15%;
-  font-family: Consolas, monospace;
-  font-size: 28px;
-  letter-spacing: -0.08em;
-  animation: hero-orb-float 8s ease-in-out infinite alternate;
 }
 
 .hero-sparkle {
@@ -274,7 +264,7 @@ a {
 
 .hero-flower {
   bottom: 48px;
-  left: 8%;
+  left: 5%;
   width: 150px;
   height: 163px;
   fill: none;
@@ -305,6 +295,109 @@ a {
   position: relative;
   z-index: 2;
   max-width: 720px;
+}
+
+.hero-layout {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 880px);
+  min-height: 330px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.hero-layout .hero-content {
+  width: 58%;
+  max-width: 520px;
+}
+
+.hero-layout .hero-content h1 {
+  margin-inline: 0;
+}
+
+.hero-name {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.02;
+}
+
+.hero-name span:last-child {
+  color: var(--rose);
+  margin-top: 2px;
+}
+
+.hero-name .hero-greeting {
+  margin: 0 0 8px;
+  color: var(--ink);
+}
+
+.hero-layout .hero-actions {
+  justify-content: flex-start;
+}
+
+.hero-portrait {
+  position: relative;
+  width: 270px;
+  height: 330px;
+  flex: 0 0 270px;
+  margin: 0;
+  padding: 0;
+  border: 8px solid rgba(255, 255, 255, 0.78);
+  border-radius: 145px 145px 28px 28px;
+  background: #f3dce1;
+  box-shadow: 0 20px 45px rgba(112, 66, 79, 0.16);
+  overflow: hidden;
+  cursor: grab;
+  transform: perspective(900px) translateX(var(--portrait-x, 0px)) rotateX(var(--portrait-rx, 0deg)) rotateY(var(--portrait-ry, 0deg));
+  transition: transform 180ms ease, box-shadow 180ms ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hero-portrait:active {
+  cursor: grabbing;
+}
+
+.hero-portrait:hover,
+.hero-portrait:focus-visible {
+  box-shadow: 0 24px 48px rgba(112, 66, 79, 0.22);
+}
+
+.hero-portrait:focus-visible {
+  outline: 3px solid rgba(167, 94, 112, 0.28);
+  outline-offset: 6px;
+}
+
+.hero-portrait.is-wiggling {
+  animation: portrait-wiggle 620ms ease-in-out;
+}
+
+.hero-portrait::after {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(167, 94, 112, 0.18);
+  border-radius: inherit;
+  content: "";
+  pointer-events: none;
+}
+
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center 34%;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes portrait-wiggle {
+  0%, 100% { transform: perspective(900px) translateX(var(--portrait-x, 0px)) rotateZ(0deg) rotateX(var(--portrait-rx, 0deg)) rotateY(var(--portrait-ry, 0deg)); }
+  25% { transform: perspective(900px) translateX(var(--portrait-x, 0px)) rotateZ(-1.5deg) rotateX(var(--portrait-rx, 0deg)) rotateY(var(--portrait-ry, 0deg)); }
+  50% { transform: perspective(900px) translateX(var(--portrait-x, 0px)) rotateZ(1.5deg) rotateX(var(--portrait-rx, 0deg)) rotateY(var(--portrait-ry, 0deg)); }
+  75% { transform: perspective(900px) translateX(var(--portrait-x, 0px)) rotateZ(-0.75deg) rotateX(var(--portrait-rx, 0deg)) rotateY(var(--portrait-ry, 0deg)); }
 }
 
 .hero .eyebrow {
@@ -1192,7 +1285,31 @@ h3 {
 
   .hero {
     min-height: 390px;
-    padding-block: 54px;
+    padding-block: 36px 52px;
+  }
+
+  .hero-layout {
+    min-height: 300px;
+  }
+
+  .hero-layout .hero-content {
+    width: 62%;
+  }
+
+  .hero-layout .hero-content h1 {
+    font-size: clamp(39px, 9vw, 52px);
+  }
+
+  .hero-layout .hero-actions {
+    margin-top: 20px;
+  }
+
+  .hero-portrait {
+    width: 170px;
+    height: 210px;
+    flex-basis: 170px;
+    border-width: 5px;
+    border-radius: 92px 92px 18px 18px;
   }
 
   .hero::before,
@@ -1201,7 +1318,6 @@ h3 {
     height: 200px;
   }
 
-  .hero-code,
   .hero-sparkle {
     display: none;
   }
@@ -1360,7 +1476,34 @@ h3 {
 
   .hero {
     min-height: 375px;
-    padding-inline: 18px;
+    padding-inline: 14px;
+  }
+
+  .hero-layout {
+    min-height: 290px;
+  }
+
+  .hero-layout .hero-content {
+    width: calc(100% - 135px);
+  }
+
+  .hero-layout .hero-content h1 {
+    font-size: 34px;
+  }
+
+  .hero-portrait {
+    width: 125px;
+    height: 180px;
+    flex-basis: 125px;
+  }
+
+  .hero-layout .hero-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .hero-layout .hero-actions .button {
+    min-height: 38px;
   }
 
   .hero h1 {

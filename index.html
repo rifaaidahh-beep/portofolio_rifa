@@ -29,7 +29,6 @@
     <main>
       <section class="hero" id="beranda">
         <div class="hero-dots" aria-hidden="true"></div>
-        <span class="hero-code" aria-hidden="true">&lt;/&gt;</span>
         <svg class="hero-sparkle" viewBox="0 0 24 24" aria-hidden="true">
           <path d="m12 1 2.3 8.7L23 12l-8.7 2.3L12 23l-2.3-8.7L1 12l8.7-2.3L12 1Z" />
         </svg>
@@ -52,12 +51,20 @@
           <path class="flower-petal" d="M59 66C43 63 35 50 39 31c20 4 27 17 20 35Z" />
           <circle class="flower-center" cx="60" cy="67" r="5" />
         </svg>
-        <div class="hero-content">
-          <h1>Hai, saya Rifa Aidah</h1>
-          <div class="hero-actions">
-            <a class="button" href="#proyek">Lihat proyek</a>
-            <a class="button button-outline" href="#profil">Profil</a>
+        <div class="hero-layout">
+          <div class="hero-content">
+            <h1 class="hero-name">
+              <span class="hero-greeting">Hai, saya</span>
+              <span>Rifa Aidah</span>
+            </h1>
+            <div class="hero-actions">
+              <a class="button" href="#proyek">Lihat proyek</a>
+              <a class="button button-outline" href="#profil">Profil</a>
+            </div>
           </div>
+          <button class="hero-portrait" type="button" aria-label="Goyangkan foto Rifa">
+            <img src="assets/portrait-rifa.jpg" alt="Rifa Aidah" width="1080" height="1920">
+          </button>
         </div>
         <svg class="hero-wave" viewBox="0 0 1440 70" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 24C240 66 440 62 720 34S1200 12 1440 38V70H0Z" />
