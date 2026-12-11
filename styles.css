@@ -1277,39 +1277,50 @@ h3 {
   }
 
   .nav-contact {
-    min-height: 34px;
-    padding-inline: 14px;
-    margin-left: 10px;
-    font-size: 13px;
+    display: none;
   }
 
   .hero {
-    min-height: 390px;
-    padding-block: 36px 52px;
+    min-height: 545px;
+    padding: 30px 20px 58px;
   }
 
   .hero-layout {
-    min-height: 300px;
+    min-height: 455px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 16px;
+    text-align: center;
   }
 
   .hero-layout .hero-content {
-    width: 62%;
+    width: 100%;
+    max-width: 420px;
   }
 
   .hero-layout .hero-content h1 {
-    font-size: clamp(39px, 9vw, 52px);
+    align-items: center;
+    font-size: clamp(39px, 10vw, 52px);
   }
 
   .hero-layout .hero-actions {
-    margin-top: 20px;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .hero-layout .hero-actions .button {
+    min-width: 150px;
   }
 
   .hero-portrait {
-    width: 170px;
-    height: 210px;
-    flex-basis: 170px;
+    width: 150px;
+    height: 205px;
+    flex-basis: 205px;
     border-width: 5px;
-    border-radius: 92px 92px 18px 18px;
+    border-radius: 82px 82px 18px 18px;
   }
 
   .hero::before,
