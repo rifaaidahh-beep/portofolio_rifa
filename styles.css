@@ -1287,7 +1287,7 @@ h3 {
 
   .hero-layout {
     min-height: 455px;
-    flex-direction: column;
+    flex-direction: column-reverse;
     justify-content: center;
     gap: 16px;
     text-align: center;
@@ -1492,7 +1492,7 @@ h3 {
 
   .hero-layout {
     min-height: 470px;
-    flex-direction: column;
+    flex-direction: column-reverse;
     justify-content: center;
     gap: 18px;
     text-align: center;
